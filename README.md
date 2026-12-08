@@ -5,6 +5,8 @@
 
 <p align="center">
   <a href="../../releases/latest"><b>⬇ ダウンロード（最新版）</b></a>
+  ・ <a href="https://soume-yoimio.booth.pm/items/9328892">BOOTHでも配布中</a>
+  ・ <a href="https://soume-yoimio.github.io/crate/">紹介ページ</a>
 </p>
 
 ![コンソール画面](docs/images/console.png)
@@ -27,7 +29,7 @@
 
 ## 使い方
 
-1. [Releases](../../releases/latest) から `Crate-vX.X.X.zip` をダウンロードして、好きな場所に展開
+1. [Releases](../../releases/latest)（または [BOOTH](https://soume-yoimio.booth.pm/items/9328892)）から `Crate-vX.X.X.zip` をダウンロードして、好きな場所に展開
 2. `Crate-setup.bat` をダブルクリック（最初の1回だけ）
    → `Crate.exe` ができて、スタートメニューとデスクトップに「Crate」が追加されます
 3. 「Crate」を開いて、鯖の種類とバージョンを選んで「鯖を作る」
@@ -58,6 +60,6 @@
 
 ## 制作
 
-**宵澪 蒼紡（よいみお そうめ）**
+**宵澪 蒼紡（よいみお そうめ）** ・ [BOOTH](https://soume-yoimio.booth.pm/)
 
 ライセンス：[MIT](LICENSE)
