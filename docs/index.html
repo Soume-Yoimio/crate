@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crate — マイクラ鯖づくりツール（Windows）</title>
+<meta name="description" content="種類とバージョンを選ぶだけで、あなたのPCに起動できるマイクラ鯖を作るWindows用ツール。MOD・プラグイン・ワールド管理・定期メンテナンスまで。">
+<meta property="og:title" content="Crate — マイクラ鯖づくりツール">
+<meta property="og:description" content="種類とバージョンを選ぶだけで、あなたのPCにマイクラ鯖を。Paper / Fabric / Forge / NeoForge / Velocity 対応。">
+<meta property="og:image" content="images/console.png">
+<link rel="icon" type="image/png" href="images/icon.png">
+<style>
+:root{--bg:#0a1120;--panel:#111c31;--line:#1f2d4a;--text:#e4ecf8;--muted:#93a3c0;--acc:#5cc8ff;--acc2:#8b9bff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(92,200,255,.10),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(139,155,255,.07),transparent 60%),var(--bg);color:var(--text);font:16px/1.75 "Segoe UI","Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;gap:12px;padding:22px 0}
+header b{font-size:20px;letter-spacing:.06em}
+header nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+header nav a{color:var(--muted);text-decoration:none;font-size:14px}
+header nav a:hover{color:var(--text)}
+.hero{padding:64px 0 40px;text-align:center}
+.hero h1{font-size:clamp(32px,5.5vw,56px);line-height:1.25;margin:18px 0 12px;letter-spacing:.01em}
+.hero p{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:680px;margin:0 auto}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 10px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px}
+.btn.primary{background:linear-gradient(135deg,#4bb8f5,#7f8dff);color:#07101f}
+.btn.ghost{border:1px solid #2a3b5e;color:var(--text)}
+.btn:hover{filter:brightness(1.08)}
+.small{font-size:13px;color:var(--muted)}
+.shot{margin:40px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:72px 0 8px}
+h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.f h3{margin:12px 0 6px;font-size:17px}
+.f p{margin:0;color:var(--muted);font-size:14.5px}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:rgba(92,200,255,.1);border:1px solid rgba(92,200,255,.3);color:var(--acc)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+.pair figure{margin:0}
+.pair img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.pair figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.themes figure{margin:0}
+.themes img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.themes figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px;margin:0}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px 16px 64px;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(92,200,255,.12);color:var(--acc);font-weight:700}
+code{font:14px Consolas,"Cascadia Mono",monospace;background:#0d1628;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--muted);font-size:14.5px;margin-top:14px}
+@media (max-width:640px){header nav{display:none}.hero{padding-top:30px}}
+footer{margin-top:80px;padding:34px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .legal{margin-top:10px;font-size:12px;color:#7486a6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="images/icon.png" width="34" height="34" alt="">
+    <b>Crate</b>
+    <nav><a href="#features">できること</a><a href="#themes">テーマ</a><a href="#start">はじめかた</a><a id="ghLink" href="#">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="small">Windows 10 / 11 ・ 無料 ・ オープンソース（MIT）</div>
+    <h1>選ぶだけで、<br>あなたのPCにマイクラ鯖を。</h1>
+    <p>種類とバージョン、入れたいMODを選ぶと、起動できる状態の鯖を作ります。コンソール・ワールド・MODの更新・毎日のメンテナンスまで、ぜんぶアプリの中で。</p>
+    <div class="cta">
+      <a class="btn primary" id="dlBtn" href="#">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+        ダウンロード
+      </a>
+      <a class="btn ghost" href="#start">はじめかた</a>
+    </div>
+    <div class="small" id="verTxt">インストール不要・PowerShell と Edge で動きます</div>
+    <div class="shot"><img src="images/console.png" alt="Crate のコンソール画面" width="1360" height="840"></div>
+  </div>
+
+  <section id="features">
+    <h2>できること</h2>
+    <p class="lead">鯖を作るところから、毎日の運用まで。</p>
+    <div class="grid">
+      <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M17 3 30 10v14L17 31 4 24V10z"/><path d="M4 10l13 7 13-7M17 17v14"/></svg></div><h3>鯖をつくる</h3><p>Paper・Fabric・Forge・NeoForge・Velocity・Vanilla。Modrinth のMODパックや CurseForge のサーバーパックからも。</p></div>
+      <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></svg></div><h3>MOD・プラグイン</h3><p>Modrinth で検索して追加。前提MODは自動で入り、クライアント専用MODは知らせてくれます。更新の確認と一括更新も。</p></div>
+      <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg></div><h3>アプリ内コンソール</h3><p>ログを見ながらコマンドを送信。参加中のプレイヤー、ホワイトリストで弾かれた人の「許可」もワンクリック。</p></div>
+      <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>ワールド管理</h3><p>同じシードでリセット、別ワールドへの切り替え、シングルのワールドの取り込み、バックアップと復元。</p></div>
+      <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>毎日の定期メンテナンス</h3><p>決まった時刻にゲーム内で予告して、停止 → バックアップ → 再起動。古い自動バックアップは自動で整理。</p></div>
+      <div class="f"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M5 12H3m18 0h-2M7 7 5.5 5.5M17 7l1.5-1.5"/><rect x="7" y="11" width="10" height="9" rx="2"/></svg></div><h3>Java は自動</h3><p>バージョンに合う Java（8 / 17 / 21 / 25）を自動で用意。むずかしい設定はいりません。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pair">
+      <figure><img src="images/new-server.png" alt="新しい鯖をつくる画面" loading="lazy"><figcaption>種類・バージョン・MODを選んで「鯖を作る」</figcaption></figure>
+      <figure><img src="images/world.png" alt="ワールド管理の画面" loading="lazy"><figcaption>ワールドのリセット・切り替え・バックアップ</figcaption></figure>
+      <figure><img src="images/plugins.png" alt="プラグイン管理の画面" loading="lazy"><figcaption>入っているMOD・プラグインの更新をまとめて</figcaption></figure>
+      <figure><img src="images/automation.png" alt="自動化の画面" loading="lazy"><figcaption>毎朝の再起動とバックアップを自動で</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="themes">
+    <h2>5つのテーマ</h2>
+    <p class="lead">気分や部屋の明るさに合わせて、いつでも切り替え。</p>
+    <div class="themes">
+      <figure><img src="images/theme-night.png" alt="夜テーマ" loading="lazy"><figcaption>夜</figcaption></figure>
+      <figure><img src="images/theme-moon.png" alt="月白テーマ" loading="lazy"><figcaption>月白</figcaption></figure>
+      <figure><img src="images/theme-abyss.png" alt="深海テーマ" loading="lazy"><figcaption>深海</figcaption></figure>
+      <figure><img src="images/theme-block.png" alt="ブロックテーマ" loading="lazy"><figcaption>ブロック</figcaption></figure>
+      <figure><img src="images/theme-thread.png" alt="糸テーマ" loading="lazy"><figcaption>糸</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="start">
+    <h2>はじめかた</h2>
+    <p class="lead">3ステップで、最初の鯖まで。</p>
+    <ol class="steps">
+      <li><b>ダウンロードして展開</b><br><span class="small">最新版の <code>Crate-vX.X.X.zip</code> を好きな場所に展開します。</span></li>
+      <li><b><code>Crate-setup.bat</code> をダブルクリック（最初の1回だけ）</b><br><span class="small">Crate.exe ができて、スタートメニューとデスクトップに「Crate」が追加されます。</span></li>
+      <li><b>「Crate」を開いて、鯖を作る</b><br><span class="small">種類とバージョンを選んで「鯖を作る」。できたら「起動」で、コンソールから操作できます。</span></li>
+    </ol>
+    <div class="note">「WindowsによってPCが保護されました」と出たら「詳細情報」→「実行」で進めます。または、展開する前に zip を右クリック →「プロパティ」→「許可する」にチェックを入れてください。<br>家の外の友達と遊ぶには、ルーターのポート開放と Windows ファイアウォールの許可が別に必要です。</div>
+  </section>
+
+  <footer>
+    <div>制作：<b style="color:var(--text)">宵澪 蒼紡</b>（よいみお そうめ） ・ <a id="ghLink2" href="#">GitHub</a> ・ ライセンス MIT</div>
+    <div class="legal">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.<br>Minecraft は Mojang Synergies AB の商標です。Crate は個人が制作した非公式ツールです。</div>
+  </footer>
+</div>
+<script>
+// GitHub Pages のアドレス（https://ユーザー名.github.io/リポジトリ名/）から、リポジトリとダウンロード先を自動で決める
+(function () {
+  var m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  var repoName = location.pathname.split('/').filter(Boolean)[0];
+  if (!m || !repoName) return;
+  var repo = m[1] + '/' + repoName;
+  var repoUrl = 'https://github.com/' + repo;
+  document.getElementById('ghLink').href = repoUrl;
+  document.getElementById('ghLink2').href = repoUrl;
+  var dl = document.getElementById('dlBtn');
+  dl.href = repoUrl + '/releases/latest';
+  fetch('https://api.github.com/repos/' + repo + '/releases/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+    if (!rel) return;
+    var zip = (rel.assets || []).filter(function (a) { return /\.zip$/i.test(a.name); })[0];
+    if (zip) dl.href = zip.browser_download_url;
+    document.getElementById('verTxt').textContent = '最新版 ' + rel.tag_name + ' ・ インストール不要・PowerShell と Edge で動きます';
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
